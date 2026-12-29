@@ -90,10 +90,10 @@ function Bank:BagSlotButton_Init(bagSlotButton)
 	-- OnEnter, if the slot is the next purchasable one, add the cost to the
 	-- tooltip and change to the buy cursor.
 	local oldOnEnter = bagSlotButton:GetScript("OnEnter")
-	bagSlotButton:SetScript("OnEnter", function()
-		local this = _G.this
+	bagSlotButton:SetScript("OnEnter", function(bagButton)
+		local this = bagButton or _G.this
 		if oldOnEnter then
-			oldOnEnter()
+			oldOnEnter(this)
 		end
 
 		-- Can't buy bank slots offline.
